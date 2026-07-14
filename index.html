@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caíque Supermercados - Lugar de Família Feliz</title>
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+  <!-- jsPDF Library for Client-side PDF Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ==========================================
+       HEADER & NAVIGATION BAR
+       ========================================== -->
+  <header class="main-header">
+    <!-- Top info bar -->
+    <div class="header-top">
+      <div class="container">
+        <div class="header-top-info">
+          <span><i class="fa-solid fa-phone"></i> (61) 3962-5600</span>
+          <span><i class="fa-solid fa-envelope"></i> caique@supercaique.com.br</span>
+          <span><i class="fa-solid fa-location-dot"></i> Samambaia • Ceilândia (Setor O) • Riacho Fundo I • Sobradinho</span>
+        </div>
+        <div class="header-top-socials">
+          <a href="https://facebook.com/supercaique" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://twitter.com/supercaique" target="_blank" title="Twitter"><i class="fa-brands fa-twitter"></i></a>
+          <a href="https://www.instagram.com/supermercadocaique/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Header Area -->
+    <div class="header-main">
+      <div class="container">
+        <!-- Logo -->
+        <a href="#inicio" class="logo-container" id="main-logo-link">
+          <img src="assets/caique_logo.png" alt="Caíque Supermercados" class="logo-img">
+        </a>
+
+        <!-- Main Desktop Navigation -->
+        <nav class="main-nav" id="main-nav">
+          <ul class="nav-list">
+            <li class="nav-item" data-view="inicio">
+              <a href="#inicio" class="nav-link"><i class="fa-solid fa-house"></i> Início</a>
+            </li>
+            <li class="nav-item" data-view="institucional">
+              <a href="#institucional" class="nav-link"><i class="fa-solid fa-building"></i> Institucional</a>
+            </li>
+            <li class="nav-item" data-view="ofertas">
+              <a href="#ofertas" class="nav-link"><i class="fa-solid fa-tags"></i> Ofertas</a>
+            </li>
+            <li class="nav-item dropdown-toggle">
+              <a href="#" class="nav-link"><i class="fa-solid fa-lightbulb"></i> Dicas <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+              <ul class="nav-dropdown">
+                <li><a href="#dicas-adega" class="dropdown-link" data-dica="adega"><i class="fa-solid fa-wine-glass"></i> Adega</a></li>
+                <li><a href="#dicas-feira" class="dropdown-link" data-dica="feira"><i class="fa-solid fa-apple-whole"></i> Feira</a></li>
+                <li><a href="#dicas-churrasco" class="dropdown-link" data-dica="churrasco"><i class="fa-solid fa-fire-burner"></i> Churrasco</a></li>
+                <li><a href="#dicas-saude" class="dropdown-link" data-dica="saude"><i class="fa-solid fa-heart-pulse"></i> Saúde</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown-toggle">
+              <a href="#" class="nav-link"><i class="fa-solid fa-kitchen-set"></i> Receitas <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+              <ul class="nav-dropdown">
+                <li><a href="#receitas-frios" class="dropdown-link" data-recipe-cat="frios">Pratos Frios</a></li>
+                <li><a href="#receitas-quentes" class="dropdown-link" data-recipe-cat="quentes">Pratos Quentes</a></li>
+                <li><a href="#receitas-paes" class="dropdown-link" data-recipe-cat="paes">Pães & Bolos</a></li>
+                <li><a href="#receitas-sobremesas" class="dropdown-link" data-recipe-cat="sobremesas">Sobremesas</a></li>
+              </ul>
+            </li>
+            <li class="nav-item" data-view="cartao-caique">
+              <a href="#cartao-caique" class="nav-link"><i class="fa-solid fa-credit-card"></i> Cartão Caíque</a>
+            </li>
+            <li class="nav-item" data-view="contato">
+              <a href="#contato" class="nav-link"><i class="fa-solid fa-store"></i> Nossas Lojas</a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Actions & Mobile Trigger -->
+        <div class="header-actions">
+          <img src="assets/slogan.png" alt="Lugar de Família Feliz" class="logo-slogan-right">
+          <button class="mobile-toggle" id="mobile-menu-btn" title="Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       MAIN DYNAMIC CONTAINER (SPA VIEWS)
+       ========================================== -->
+  <main id="app-content">
+
+    <!-- 1. VIEW INÍCIO (HOME) -->
+    <section id="view-inicio" class="view-page active">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="hero-slogan">Lugar de Família Feliz</span>
+          <h1 class="hero-title">Caíque Supermercados</h1>
+          <p class="hero-description">O melhor preço de Brasília com a qualidade e o carinho que a sua família merece. Venha economizar de verdade nas nossas lojas!</p>
+          <div class="hero-buttons">
+            <a href="#ofertas" class="btn btn-secondary"><i class="fa-solid fa-tags"></i> Ver Encarte de Ofertas</a>
+            <a href="#cartao-caique" class="btn btn-outline"><i class="fa-solid fa-credit-card"></i> Pedir meu Cartão</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-features container">
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-apple-whole"></i></div>
+            <h3>Hortifrúti Fresquinho</h3>
+            <p>Frutas, legumes e verduras selecionados direto do produtor para a mesa da sua família toda quarta e quinta.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-drumstick-bite"></i></div>
+            <h3>Carnes Selecionadas</h3>
+            <p>Cortes nobres, carnes frescas com garantia de origem e atendimento especializado do nosso açougue.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-percent"></i></div>
+            <h3>Ofertas Imbatíveis</h3>
+            <p>Economia diária nos itens essenciais da sua despensa com promoções e descontos exclusivos do Cartão Caíque.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container" style="padding-bottom: 5rem;">
+        <h2 class="section-title">Nossos Dias de Ofertas</h2>
+        <p class="section-subtitle" style="margin-bottom: 3rem;">Acompanhe os dias especiais de promoções nas nossas lojas</p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; justify-content: center;">
+          <div class="promo-banner-card" style="border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--border-color); background: var(--bg-white); transition: var(--transition); display: flex; flex-direction: column;">
+            <div style="height: 250px; overflow: hidden; background-color: #f1f1f1;">
+              <img src="assets/terca_quarta_verde.png" alt="Terça e Quarta Verde - Hortifrúti" style="width: 100%; height: 100%; object-fit: cover; transition: var(--transition);">
+            </div>
+            <div style="padding: 2rem; text-align: center; display: flex; flex-direction: column; flex-grow: 1; justify-content: center;">
+              <h3 style="color: #2E7D32; font-size: 1.4rem; margin-bottom: 0.8rem; font-family: var(--font-title);">Terça e Quarta Verde</h3>
+              <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Frutas, legumes e verduras fresquinhos selecionados com carinho e preços imbatíveis para a sua feira da semana.</p>
+            </div>
+          </div>
+          
+          <div class="promo-banner-card" style="border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--border-color); background: var(--bg-white); transition: var(--transition); display: flex; flex-direction: column;">
+            <div style="height: 250px; overflow: hidden; background-color: #f1f1f1;">
+              <img src="assets/quinta_sexta_carne.png" alt="Quinta e Sexta da Carne - Açougue" style="width: 100%; height: 100%; object-fit: cover; transition: var(--transition);">
+            </div>
+            <div style="padding: 2rem; text-align: center; display: flex; flex-direction: column; flex-grow: 1; justify-content: center;">
+              <h3 style="color: #C62828; font-size: 1.4rem; margin-bottom: 0.8rem; font-family: var(--font-title);">Quinta e Sexta da Carne</h3>
+              <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Os melhores cortes bovinos e aves frescas com ofertas especiais e atendimento qualificado direto do açougue Caíque.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 2. VIEW INSTITUCIONAL (ABOUT) -->
+    <section id="view-institucional" class="view-page">
+      <div class="container">
+        <div class="about-section">
+          <div class="about-graphics">
+            <div class="about-image-wrapper">
+              <img src="assets/supermarket_hero.png" alt="Interior Loja Caíque">
+            </div>
+            <div class="feathers-accent" title="Três Penas da Tradição">
+              <i class="fa-solid fa-feather-pointed"></i>
+            </div>
+          </div>
+          <div class="about-content">
+            <h2 class="section-title" style="left:0; transform:none; text-align:left;">Institucional</h2>
+            <p class="section-subtitle" style="text-align: left; left: 0; transform: none; font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--primary-color); font-weight: 700;">Um pouco da história deste lugar de família feliz.</p>
+            <p style="font-size: 1.05rem; line-height: 1.7; margin-bottom: 1rem;">Fundado em 1997, o Supermercado Caíque nasceu do esforço e da visão empreendedora dos jovens empresários Gilmar e Zilmara.</p>
+            <p style="font-size: 1.05rem; line-height: 1.7; margin-bottom: 1rem;">A marca Caíque foi criada a partir do nome do primeiro filho do casal.</p>
+            <p style="font-size: 1.05rem; line-height: 1.7; margin-bottom: 1rem;">No início a identidade visual era de um índio, contemplando a origem do nome indígena.</p>
+            <p style="font-size: 1.05rem; line-height: 1.7; margin-bottom: 1rem;">Em 2008 a identidade visual da Rede foi modernizada e após estudos a logo Caíque recebeu uma nova roupagem.</p>
+            
+            <!-- Read More Container -->
+            <div class="about-readmore" id="about-readmore" style="display: none; margin-top: 1.5rem; border-top: 1px dashed var(--border-color); padding-top: 1.5rem; animation: fadeIn 0.4s ease both;">
+              <p style="font-size: 1.05rem; line-height: 1.7; margin-bottom: 1rem;">O Vermelho foi escolhido como cor predominante. A cor remete diretamente à comunicação de varejo e simboliza força e coragem. O “sangue” dedicado ao longo dos anos.</p>
+              <p style="font-size: 1.05rem; line-height: 1.7; margin-bottom: 1rem;">A tipologia usada, é de fácil leitura e contempla as várias classes econômicas e sociais que hoje frequentam as lojas Caíque.</p>
+              <p style="font-size: 1.05rem; line-height: 1.7; margin-bottom: 1rem;">Por fim o brand, o que realmente identifica a marca. As 3 penas foram aplicadas justificando a origem indígena do nome e homenageando os três filhos do casal: Caíque (primeira pena), Larissa (segunda pena) e Gilmar Júnior (terceira pena).</p>
+              <p style="font-size: 1.05rem; line-height: 1.7; margin-bottom: 1rem;">Após a modernização da logo, a empresa identificou a necessidade de complementar a marca com uma frase que resumisse todo o conceito e ambiente do negócio. Nasceu então o slogan: “Lugar de Família Feliz”. Esta frase traduz a realidade da família de Gilmar e Zilmara que, no dia a dia contagia todos os colaboradores e clientes.</p>
+              
+              <p style="font-size: 1.05rem; line-height: 1.7; margin-bottom: 1rem; font-weight: 700; color: var(--primary-color);">Ao longo dos anos, o que no início era apenas um pequeno negócio, se tornou uma rede varejista de 6 lojas instaladas em Brasília:</p>
+              <ul style="list-style-type: none; padding-left: 1rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; border-left: 3px solid var(--primary-color);">
+                <li style="font-size: 0.95rem; color: var(--text-dark);"><i class="fa-solid fa-store" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Loja QN 208 Samambaia</li>
+                <li style="font-size: 0.95rem; color: var(--text-dark);"><i class="fa-solid fa-store" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Loja QS 610 Samambaia</li>
+                <li style="font-size: 0.95rem; color: var(--text-dark);"><i class="fa-solid fa-store" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Loja QS 111 Samambaia Sul</li>
+                <li style="font-size: 0.95rem; color: var(--text-dark);"><i class="fa-solid fa-store" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Loja EQNO 5/7 Setor “O” (Ceilândia)</li>
+                <li style="font-size: 0.95rem; color: var(--text-dark);"><i class="fa-solid fa-store" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Loja Riacho Fundo I (QD SUL 14 LOTE D)</li>
+                <li style="font-size: 0.95rem; color: var(--text-dark);"><i class="fa-solid fa-store" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Loja Sobradinho (Qd. 08 Comércio Local 20)</li>
+              </ul>
+              
+              <p style="font-size: 1.05rem; line-height: 1.7; margin-bottom: 1rem;">Hoje com mais de 200.000 tickets emitidos por mês, o Caíque não para de crescer e já se prepara para novos investimentos com a abertura de novas lojas.</p>
+              <p style="font-size: 1.05rem; line-height: 1.7; margin-bottom: 1rem;">Seu crescimento está estruturado em ações comerciais e promocionais rotineiramente observados pelo departamento de marketing. Investimentos em treinamento e capacitação de colaboradores são aplicados em prol da melhor operacionalização do sistema e excelência no atendimento.</p>
+              <p style="font-size: 1.05rem; line-height: 1.7; margin-bottom: 1rem;">Todas as suas estratégias são planejadas e elaboradas anualmente e contemplam as principais datas do ano.</p>
+            </div>
+            
+            <button class="btn btn-outline" id="btn-about-toggle" style="margin-top: 1.5rem; border-radius: 50px; font-weight: 700; padding: 0.6rem 1.5rem; border-color: var(--primary-color); color: var(--primary-color); cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: var(--transition);">
+              <i class="fa-solid fa-plus"></i> Exibir Mais
+            </button>
+          </div>
+        </div>
+
+        <div class="feathers-meaning">
+          <h3 class="section-title">O Significado do Nosso Símbolo</h3>
+          <p class="section-subtitle">Conheça a origem do nome Caíque e as nossas três penas</p>
+          
+          <div class="feathers-grid">
+            <div class="feather-item">
+              <i class="fa-solid fa-feather"></i>
+              <h4>1ª Pena: FÉ</h4>
+              <p>A crença inabalável em Deus e no trabalho honesto como guias essenciais para superar qualquer obstáculo.</p>
+            </div>
+            <div class="feather-item">
+              <i class="fa-solid fa-feather" style="color: var(--primary-color);"></i>
+              <h4>2ª Pena: UNIÃO</h4>
+              <p>Representa a família, os laços dos fundadores e a homenagem aos seus três amados filhos.</p>
+            </div>
+            <div class="feather-item">
+              <i class="fa-solid fa-feather"></i>
+              <h4>3ª Pena: FORÇA</h4>
+              <p>A origem indígena do nome Caíque e a coragem diária para inovar e crescer no varejo de Brasília.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 3. VIEW OFERTAS (FLYER) -->
+    <section id="view-ofertas" class="view-page">
+      <div class="container">
+        <h2 class="section-title" style="font-size: 2.8rem; font-weight: 800; color: var(--primary-color); left: 50%; transform: translateX(-50%); margin-bottom: 0.5rem;">Ofertas</h2>
+        <p class="section-subtitle" style="margin-bottom: 2rem;">Todo dia tem ofertas em um Caíque pertinho de você!</p>
+        
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <button class="btn-download-pdf-clean" id="btn-download-pdf"><i class="fa-solid fa-file-pdf"></i> Baixar encarte (PDF)</button>
+        </div>
+
+        <!-- Encarte Digital View -->
+        <div id="flyer-view-container" style="display: flex; flex-direction: column; align-items: center; gap: 2rem; margin-bottom: 4rem;">
+          <!-- Loaded dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 4. VIEW DICAS -->
+    <section id="view-dicas" class="view-page">
+      <div class="container">
+        <div class="dicas-grid">
+          <!-- Sidebar tabs menu -->
+          <aside class="dicas-sidebar">
+            <h3 class="dicas-menu-title">Categorias de Dicas</h3>
+            <ul>
+              <li>
+                <button class="dicas-menu-item active" data-pane="adega">
+                  <i class="fa-solid fa-wine-glass"></i> Adega & Vinhos
+                </button>
+              </li>
+              <li>
+                <button class="dicas-menu-item" data-pane="feira">
+                  <i class="fa-solid fa-apple-whole"></i> Escolhas de Feira
+                </button>
+              </li>
+              <li>
+                <button class="dicas-menu-item" data-pane="churrasco">
+                  <i class="fa-solid fa-fire-burner"></i> Churrasco Perfeito
+                </button>
+              </li>
+              <li>
+                <button class="dicas-menu-item" data-pane="saude">
+                  <i class="fa-solid fa-heart-pulse"></i> Saúde e Bem-Estar
+                </button>
+              </li>
+            </ul>
+          </aside>
+
+          <!-- Content Pane -->
+          <div class="dicas-panes">
+            <!-- Adega -->
+            <div id="pane-adega" class="dicas-content-pane active">
+              <div class="dicas-header-img" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80');">
+                <h3 class="dicas-header-title">Segredos da nossa Adega</h3>
+              </div>
+              <h3 style="margin-bottom: 1rem; color: var(--primary-color);">Como Harmonizar Vinhos e Pratos</h3>
+              <p style="margin-bottom: 1.5rem;">A harmonização correta realça os sabores tanto da comida quanto do vinho. Veja nosso guia rápido preparado pelo sommelier do Caíque Supermercados:</p>
+              
+              <div class="about-highlight" style="margin-bottom: 1.5rem;">
+                <strong>Vinhos Tintos Encorpados (Cabernet, Malbec):</strong> Ideais para acompanhar carnes vermelhas assadas, churrascos e queijos maduros fortes.<br><br>
+                <strong>Vinhos Brancos e Verdes (Sauvignon Blanc, Chardonnay):</strong> Casam perfeitamente com peixes, frutos do mar, saladas refrescantes e aves grelhadas.<br><br>
+                <strong>Espumantes e Frisantes:</strong> Extremamente versáteis, ideais como aperitivo ou para acompanhar pratos frios, sobremesas e momentos festivos.
+              </div>
+              <p>Visite a nossa adega física e confira uma seleção incrível de rótulos nacionais e importados com descontos exclusivos toda sexta-feira.</p>
+            </div>
+
+            <!-- Feira -->
+            <div id="pane-feira" class="dicas-content-pane">
+              <div class="dicas-header-img" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80');">
+                <h3 class="dicas-header-title">Como Escolher Frutas e Legumes</h3>
+              </div>
+              <h3 style="margin-bottom: 1rem; color: var(--primary-color);">Dicas de Ouro para a Feira do Caíque</h3>
+              <p style="margin-bottom: 1.5rem;">Escolher frutas e vegetais frescos garante mais nutrientes e sabor no dia a dia. Siga as orientações da nossa equipe especialista:</p>
+              
+              <ul class="steps-list" style="margin-bottom: 2rem;">
+                <li><strong>Tomate:</strong> Dê preferência aos firmes, pesados e com casca uniforme. Se o cabinho ainda estiver verde, o tomate está bem fresco.</li>
+                <li><strong>Banana:</strong> Escolha bananas que estejam amarelas com as pontas levemente esverdeadas se não for consumir no mesmo dia. Evite as que possuam casca rachada ou manchas escuras muito grandes.</li>
+                <li><strong>Folhas (Alface, Rúcula, Couve):</strong> Devem estar bem firmes, com cor vibrante e sem manchas amarelas ou murchas. Lave-as bem e seque antes de guardar em pote fechado na geladeira.</li>
+              </ul>
+              <p>Toda quarta e quinta-feira acontece a <strong>Quarta e Quinta da Feira</strong> no Caíque Supermercados, com preços imbatíveis no hortifrúti!</p>
+            </div>
+
+            <!-- Churrasco (Calculadora Inteligente) -->
+            <div id="pane-churrasco" class="dicas-content-pane">
+              <div class="dicas-header-img" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80');">
+                <h3 class="dicas-header-title">Calculadora de Churrasco Inteligente</h3>
+              </div>
+              <p>Planejar um churrasco sem desperdício e sem deixar faltar nada é um desafio. Insira a quantidade de convidados abaixo e nossa calculadora irá sugerir as compras ideais para o seu evento!</p>
+              
+              <div class="bbq-calculator-container">
+                <div class="bbq-inputs">
+                  <h4><i class="fa-solid fa-users"></i> Convidados</h4>
+                  <div class="bbq-input-group">
+                    <label>Homens</label>
+                    <div class="bbq-counter-control">
+                      <button class="btn-counter" data-action="decrease" data-target="bbq-men">-</button>
+                      <input type="number" id="bbq-men" value="4" min="0" readonly>
+                      <button class="btn-counter" data-action="increase" data-target="bbq-men">+</button>
+                    </div>
+                  </div>
+                  <div class="bbq-input-group">
+                    <label>Mulheres</label>
+                    <div class="bbq-counter-control">
+                      <button class="btn-counter" data-action="decrease" data-target="bbq-women">-</button>
+                      <input type="number" id="bbq-women" value="4" min="0" readonly>
+                      <button class="btn-counter" data-action="increase" data-target="bbq-women">+</button>
+                    </div>
+                  </div>
+                  <div class="bbq-input-group">
+                    <label>Crianças</label>
+                    <div class="bbq-counter-control">
+                      <button class="btn-counter" data-action="decrease" data-target="bbq-kids">-</button>
+                      <input type="number" id="bbq-kids" value="2" min="0" readonly>
+                      <button class="btn-counter" data-action="increase" data-target="bbq-kids">+</button>
+                    </div>
+                  </div>
+                  <div class="bbq-options" style="margin-top: 1.5rem;">
+                    <label class="bbq-options-checkbox">
+                      <input type="checkbox" id="bbq-drinks" checked> Incluir Bebidas Alcoólicas (Cerveja)
+                    </label>
+                    <label class="bbq-options-checkbox">
+                      <input type="checkbox" id="bbq-non-drinks" checked> Incluir Refrigerante/Suco
+                    </label>
+                  </div>
+                </div>
+
+                <div class="bbq-results">
+                  <h4><i class="fa-solid fa-cart-shopping"></i> Lista Recomendada</h4>
+                  <div class="bbq-results-list" id="bbq-results-container">
+                    <!-- Populated dynamically via JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Saúde -->
+            <div id="pane-saude" class="dicas-content-pane">
+              <div class="dicas-header-img" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=80');">
+                <h3 class="dicas-header-title">Saúde e Bem-Estar</h3>
+              </div>
+              <h3 style="margin-bottom: 1rem; color: var(--primary-color);">Alimentação Consciente</h3>
+              <p style="margin-bottom: 1.5rem;">Mais do que comer bem, ter saúde envolve equilíbrio e escolhas inteligentes na hora da compra. Veja três hábitos práticos recomendados pelo nosso Blog da Nutricionista:</p>
+              
+              <ul class="steps-list" style="margin-bottom: 2rem;">
+                <li><strong>Reduza Ultraprocessados:</strong> Substitua salgadinhos, biscoitos e refrigerantes por oleaginosas, frutas secas, chás naturais e sucos integrais.</li>
+                <li><strong>Variedade de Cores no Prato:</strong> Quanto mais colorido for seu prato, maior a diversidade de vitaminas e minerais. Tente ter pelo menos 3 cores diferentes nas suas refeições principais.</li>
+                <li><strong>Hidrate-se Constantemente:</strong> Leve sempre uma garrafinha de água com você. A hidratação correta melhora a digestão, a pele e a disposição diária.</li>
+              </ul>
+              <p>Confira nossa linha completa de produtos integrais, diet, light e sem glúten na seção de Produtos Especiais em qualquer uma de nossas lojas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 5. VIEW RECEITAS -->
+    <section id="view-receitas" class="view-page">
+      <div class="container">
+        <h2 class="section-title">Nossas Receitas</h2>
+        <p class="section-subtitle">Pratos deliciosos com ingredientes simples que você encontra no Caíque</p>
+
+        <!-- Dynamic recipe filters -->
+        <div class="receitas-categories">
+          <button class="btn-category active" data-recipe-filter="todos">Todas</button>
+          <button class="btn-category" data-recipe-filter="frios">Pratos Frios</button>
+          <button class="btn-category" data-recipe-filter="quentes">Pratos Quentes</button>
+          <button class="btn-category" data-recipe-filter="paes">Pães & Bolos</button>
+          <button class="btn-category" data-recipe-filter="sobremesas">Sobremesas</button>
+        </div>
+
+        <!-- Recipes Grid -->
+        <div class="receitas-grid" id="recipes-container">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 6. VIEW CARTÃO CAÍQUE -->
+    <section id="view-cartao-caique" class="view-page">
+      <div class="container">
+        <div class="card-hero">
+          <div class="card-intro">
+            <span class="hero-slogan" style="color: var(--secondary-color);">Vantagens Exclusivas</span>
+            <h2>O Cartão que Completa a Sua <span>Família Feliz</span></h2>
+            <p>Com o Cartão Caíque, você compra tudo em até 3x sem juros, ganha descontos automáticos no caixa e tem até 40 dias para pagar a fatura inicial. Sem burocracia!</p>
+            <div class="card-intro-benefits">
+              <div class="intro-benefit-item"><i class="fa-solid fa-circle-check"></i> 40 Dias para Pagar</div>
+              <div class="intro-benefit-item"><i class="fa-solid fa-circle-check"></i> Parcelamento Especial</div>
+              <div class="intro-benefit-item"><i class="fa-solid fa-circle-check"></i> Descontos Imbatíveis</div>
+              <div class="intro-benefit-item"><i class="fa-solid fa-circle-check"></i> Aprovação Facilitada</div>
+            </div>
+          </div>
+          <div class="card-graphics-3d">
+            <div class="card-mockup-3d" title="Cartão Caíque"></div>
+          </div>
+        </div>
+
+        <div class="card-form-section">
+          <div class="card-benefits-detailed">
+            <h3>Mais Motivos para Solicitar o Seu</h3>
+            
+            <div class="benefit-block">
+              <div class="benefit-block-icon"><i class="fa-solid fa-tags"></i></div>
+              <div class="benefit-block-content">
+                <h4>Etiquetas Vermelhas e Douradas</h4>
+                <p>Nas nossas lojas, os produtos identificados com etiqueta especial possuem descontos brutais válidos somente para clientes do Cartão Caíque.</p>
+              </div>
+            </div>
+
+            <div class="benefit-block">
+              <div class="benefit-block-icon"><i class="fa-solid fa-credit-card"></i></div>
+              <div class="benefit-block-content">
+                <h4>Sem Anuidade Abusiva</h4>
+                <p>Nossa taxa de administração é justa, transparente e só é cobrada nos meses em que você utilizar o cartão para realizar suas compras.</p>
+              </div>
+            </div>
+
+            <div class="benefit-block">
+              <div class="benefit-block-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+              <div class="benefit-block-content">
+                <h4>Fatura Digital Prática</h4>
+                <p>Receba a sua fatura diretamente no e-mail ou via código no celular. Pague no caixa de qualquer uma de nossas lojas e libere o limite na hora.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Apply/Solicitar Multi-step Form -->
+          <div class="form-card" id="credit-card-form-card">
+            <h3>Solicite Seu Cartão Agora</h3>
+            <!-- Step Indicators -->
+            <div class="form-steps-indicator">
+              <div class="step-indicator-node active" id="node-step1">1</div>
+              <div class="step-indicator-node" id="node-step2">2</div>
+              <div class="step-indicator-node" id="node-step3">3</div>
+            </div>
+
+            <form id="frmCadastroCard">
+              <!-- Step 1: Dados Pessoais -->
+              <div class="form-step-pane active" id="pane-step1">
+                <div class="form-grid">
+                  <div class="form-group full-width">
+                    <label for="c-name">Nome Completo *</label>
+                    <input type="text" id="c-name" name="Nome_completo" required placeholder="Ex: Marcio Silva">
+                  </div>
+                  <div class="form-group">
+                    <label for="c-cpf">CPF *</label>
+                    <input type="text" id="c-cpf" name="CPF" required placeholder="000.000.000-00">
+                  </div>
+                  <div class="form-group">
+                    <label for="c-rg">RG *</label>
+                    <input type="text" id="c-rg" name="RG" required placeholder="Órgão Emissor e N°">
+                  </div>
+                  <div class="form-group">
+                    <label for="c-birth">Data de Nascimento *</label>
+                    <input type="date" id="c-birth" name="Data_Nascimento" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="c-sex">Sexo *</label>
+                    <select id="c-sex" name="Sexo" required>
+                      <option value="">Selecione...</option>
+                      <option value="M">Masculino</option>
+                      <option value="F">Feminino</option>
+                      <option value="O">Outro</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-actions-row">
+                  <span></span>
+                  <button type="button" class="btn btn-primary btn-next-step" data-current="1">Próximo Passo <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+              </div>
+
+              <!-- Step 2: Endereço & Contatos -->
+              <div class="form-step-pane" id="pane-step2">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="c-cep">CEP *</label>
+                    <input type="text" id="c-cep" name="CEP" required placeholder="00000-000">
+                  </div>
+                  <div class="form-group">
+                    <label for="c-address">Endereço *</label>
+                    <input type="text" id="c-address" name="Endereço" required placeholder="Rua, Avenida...">
+                  </div>
+                  <div class="form-group">
+                    <label for="c-num">Número *</label>
+                    <input type="text" id="c-num" name="Número" required placeholder="Casa, Apto...">
+                  </div>
+                  <div class="form-group">
+                    <label for="c-bairro">Bairro *</label>
+                    <input type="text" id="c-bairro" name="Bairro" required placeholder="Ex: Samambaia Sul">
+                  </div>
+                  <div class="form-group">
+                    <label for="c-cidade">Cidade *</label>
+                    <input type="text" id="c-cidade" name="Cidade" required value="Brasília">
+                  </div>
+                  <div class="form-group">
+                    <label for="c-uf">UF *</label>
+                    <input type="text" id="c-uf" name="UF_Residência" required value="DF">
+                  </div>
+                  <div class="form-group">
+                    <label for="c-phone">DDD + Celular *</label>
+                    <input type="tel" id="c-phone" name="celular" required placeholder="(61) 99999-9999">
+                  </div>
+                  <div class="form-group">
+                    <label for="c-email">E-mail *</label>
+                    <input type="email" id="c-email" name="email" required placeholder="exemplo@email.com">
+                  </div>
+                </div>
+                <div class="form-actions-row">
+                  <button type="button" class="btn btn-outline btn-prev-step" style="border-color: var(--primary-color); color: var(--primary-color);" data-current="2"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                  <button type="button" class="btn btn-primary btn-next-step" data-current="2">Próximo Passo <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+              </div>
+
+              <!-- Step 3: Financeiro & Confirmação -->
+              <div class="form-step-pane" id="pane-step3">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="c-profession">Profissão *</label>
+                    <input type="text" id="c-profession" name="Profissão" required placeholder="Sua ocupação">
+                  </div>
+                  <div class="form-group">
+                    <label for="c-income">Renda Mensal Estimada *</label>
+                    <input type="text" id="c-income" name="Salário" required placeholder="Ex: R$ 2.500,00">
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="c-printed-name">Nome a ser Impresso no Cartão *</label>
+                    <input type="text" id="c-printed-name" name="Nome_a_ser_impresso_no_cartão" required placeholder="Ex: MARCIO S SILVA">
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="c-bill-day">Dia de Vencimento da Fatura *</label>
+                    <select id="c-bill-day" name="Data_de_vencimento_da_fatura" required>
+                      <option value="">Escolha o melhor dia...</option>
+                      <option value="5">Todo dia 05</option>
+                      <option value="10">Todo dia 10</option>
+                      <option value="15">Todo dia 15</option>
+                      <option value="20">Todo dia 20</option>
+                      <option value="25">Todo dia 25</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted);">
+                  Ao enviar este cadastro, você declara estar de acordo com a análise de crédito simplificada realizada pela operadora do Cartão Caíque.
+                </div>
+
+                <div class="form-actions-row">
+                  <button type="button" class="btn btn-outline btn-prev-step" style="border-color: var(--primary-color); color: var(--primary-color);" data-current="3"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                  <button type="submit" class="btn btn-secondary">Finalizar e Enviar <i class="fa-solid fa-circle-check"></i></button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 7. VIEW CONTATO / LOJAS -->
+    <section id="view-contato" class="view-page">
+      <div class="container">
+        <h2 class="section-title">Fale Conosco & Nossas Lojas</h2>
+        <p class="section-subtitle">Saiba onde nos encontrar e tire suas dúvidas ou envie sugestões</p>
+
+        <div class="contact-layout">
+          <!-- Stores Finder list -->
+          <div class="stores-locator">
+            <h3 style="font-size: 1.5rem; color: var(--primary-color); border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem;"><i class="fa-solid fa-map-location-dot"></i> Nossas Unidades</h3>
+            
+            <!-- Store 1 -->
+            <div class="store-card" data-store-id="samambaia208">
+              <div class="store-icon-wrapper"><i class="fa-solid fa-store"></i></div>
+              <div class="store-details">
+                <span class="store-status-badge open" id="status-samambaia208">Verificando status...</span>
+                <h3>Samambaia - QN 208</h3>
+                <p><i class="fa-solid fa-location-dot"></i> QN 208 Conjunto A, Lotes 02 - Samambaia Norte, DF</p>
+                <p><i class="fa-solid fa-phone"></i> (61) 3962-5600</p>
+                <p><i class="fa-solid fa-clock"></i> Seg. a Sáb.: 07:00 às 22:00 | Dom. e Feriados: 08:00 às 20:00</p>
+              </div>
+            </div>
+
+            <!-- Store 2 -->
+            <div class="store-card" data-store-id="samambaia610">
+              <div class="store-icon-wrapper"><i class="fa-solid fa-store"></i></div>
+              <div class="store-details">
+                <span class="store-status-badge open" id="status-samambaia610">Verificando status...</span>
+                <h3>Samambaia - QS 610</h3>
+                <p><i class="fa-solid fa-location-dot"></i> QS 610 Conjunto A, Lotes 01 - Samambaia Norte, DF</p>
+                <p><i class="fa-solid fa-phone"></i> (61) 3962-5600</p>
+                <p><i class="fa-solid fa-clock"></i> Seg. a Sáb.: 07:00 às 22:00 | Dom. e Feriados: 08:00 às 20:00</p>
+              </div>
+            </div>
+
+            <!-- Store 3 -->
+            <div class="store-card" data-store-id="samambaiasul">
+              <div class="store-icon-wrapper"><i class="fa-solid fa-store"></i></div>
+              <div class="store-details">
+                <span class="store-status-badge open" id="status-samambaiasul">Verificando status...</span>
+                <h3>Samambaia Sul - QS 111</h3>
+                <p><i class="fa-solid fa-location-dot"></i> QS 111 Conjunto A, Lotes 01 - Samambaia Sul, DF</p>
+                <p><i class="fa-solid fa-phone"></i> (61) 3962-5600</p>
+                <p><i class="fa-solid fa-clock"></i> Seg. a Sáb.: 07:00 às 22:00 | Dom. e Feriados: 08:00 às 20:00</p>
+              </div>
+            </div>
+
+            <!-- Store 4 -->
+            <div class="store-card" data-store-id="ceilandia">
+              <div class="store-icon-wrapper"><i class="fa-solid fa-store"></i></div>
+              <div class="store-details">
+                <span class="store-status-badge open" id="status-ceilandia">Verificando status...</span>
+                <h3>Setor O - Ceilândia</h3>
+                <p><i class="fa-solid fa-location-dot"></i> EQNO 05/07 BL A LOJA 01/05 - Ceilândia, DF</p>
+                <p><i class="fa-solid fa-phone"></i> (61) 3962-5600</p>
+                <p><i class="fa-solid fa-clock"></i> Seg. a Sáb.: 07:00 às 22:00 | Dom. e Feriados: 08:00 às 20:00</p>
+              </div>
+            </div>
+
+            <!-- Store 5 -->
+            <div class="store-card" data-store-id="riacho">
+              <div class="store-icon-wrapper"><i class="fa-solid fa-store"></i></div>
+              <div class="store-details">
+                <span class="store-status-badge open" id="status-riacho">Verificando status...</span>
+                <h3>Riacho Fundo I</h3>
+                <p><i class="fa-solid fa-location-dot"></i> RF QD SUL 14 LOTE D LOJAS 53 A 56 - Riacho Fundo I, DF</p>
+                <p><i class="fa-solid fa-phone"></i> (61) 3962-5600</p>
+                <p><i class="fa-solid fa-clock"></i> Seg. a Sáb.: 07:00 às 22:00 | Dom. e Feriados: 08:00 às 20:00</p>
+              </div>
+            </div>
+
+            <!-- Store 6 -->
+            <div class="store-card" data-store-id="sobradinho">
+              <div class="store-icon-wrapper"><i class="fa-solid fa-store"></i></div>
+              <div class="store-details">
+                <span class="store-status-badge open" id="status-sobradinho">Verificando status...</span>
+                <h3>Sobradinho</h3>
+                <p><i class="fa-solid fa-location-dot"></i> QUADRA 08 COMERCIO LOCAL 20 LOJAS 01/04 - Sobradinho, DF</p>
+                <p><i class="fa-solid fa-phone"></i> (61) 3962-5600</p>
+                <p><i class="fa-solid fa-clock"></i> Seg. a Sáb.: 07:00 às 22:00 | Dom. e Feriados: 08:00 às 20:00</p>
+              </div>
+            </div>
+
+            <!-- Google Maps Real Interactive Embed -->
+            <div class="google-maps-container" style="margin-top: 2rem; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); height: 400px; position: relative;">
+              <iframe id="gmaps-iframe" src="https://maps.google.com/maps?q=QN%20208%20Conjunto%20A%2C%20Lotes%2002%20-%20Samambaia%20Norte%2C%20DF&t=&z=16&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+
+          <!-- Contact Form card -->
+          <div class="form-card" id="contact-form-card" style="height: fit-content;">
+            <h3 style="font-size: 1.5rem; text-align: left; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 2rem;"><i class="fa-solid fa-envelope-open-text"></i> Fale com a Gente</h3>
+            <form id="frmContato">
+              <div class="form-grid" style="grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                <div class="form-group">
+                  <label for="contact-name">Nome Completo *</label>
+                  <input type="text" id="contact-name" name="nome" required placeholder="Digite seu nome completo">
+                </div>
+                <div class="form-group">
+                  <label for="contact-email">E-mail de Contato *</label>
+                  <input type="email" id="contact-email" name="email" required placeholder="exemplo@email.com">
+                </div>
+                <div class="form-group">
+                  <label for="contact-subject">Assunto *</label>
+                  <select id="contact-subject" name="assunto" required>
+                    <option value="">Selecione um assunto...</option>
+                    <option value="duvida">Dúvidas gerais</option>
+                    <option value="elogio">Elogios</option>
+                    <option value="reclamacao">Reclamações / Sugestões</option>
+                    <option value="comercial">Parcerias Comerciais / Fornecedores</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="contact-message">Mensagem *</label>
+                  <textarea id="contact-message" name="mensagem" rows="5" required placeholder="Digite aqui o que você gostaria de nos dizer..."></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Mensagem <i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. VIEW TRABALHE CONOSCO -->
+    <section id="view-trabalhe-conosco" class="view-page">
+      <div class="container">
+        <div class="careers-layout" id="careers-form-card">
+          <h2 class="section-title" style="left:0; transform:none; text-align:left; font-size: 2rem; margin-bottom: 1rem;"><i class="fa-solid fa-briefcase"></i> Trabalhe Conosco</h2>
+          <p style="color: var(--text-muted); margin-bottom: 3rem;">Gostaria de fazer parte da família feliz dos Supermercados Caíque? Envie seu currículo e cadastre-se para nossas vagas!</p>
+          
+          <form id="frmCareers">
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="car-name">Nome Completo *</label>
+                <input type="text" id="car-name" required placeholder="Seu nome completo">
+              </div>
+              <div class="form-group">
+                <label for="car-email">E-mail *</label>
+                <input type="email" id="car-email" required placeholder="exemplo@email.com">
+              </div>
+              <div class="form-group">
+                <label for="car-phone">Telefone de Contato *</label>
+                <input type="tel" id="car-phone" required placeholder="(61) 99999-9999">
+              </div>
+              <div class="form-group">
+                <label for="car-role">Área de Interesse *</label>
+                <select id="car-role" required>
+                  <option value="">Selecione a área...</option>
+                  <option value="caixa">Operador(a) de Caixa</option>
+                  <option value="repositor">Repositor(a) de Mercadorias</option>
+                  <option value="acougue">Açougueiro / Auxiliar de Açougue</option>
+                  <option value="padaria">Padeiro / Auxiliar de Padaria</option>
+                  <option value="horti">Atendente de Hortifrúti</option>
+                  <option value="admin">Administrativo / Escritório</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="car-store">Unidade Preferencial *</label>
+                <select id="car-store" required>
+                  <option value="">Selecione a unidade...</option>
+                  <option value="samambaia">Samambaia</option>
+                  <option value="riacho">Riacho Fundo I</option>
+                  <option value="ceilandia">Setor O (Ceilândia)</option>
+                  <option value="qualquer">Qualquer Unidade</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label for="car-experience">Breve Resumo Profissional</label>
+                <textarea id="car-experience" rows="4" placeholder="Fale um pouco sobre suas experiências profissionais passadas..."></textarea>
+              </div>
+              <div class="form-group full-width">
+                <label for="car-resume">Link para Currículo Online (Google Drive, LinkedIn ou PDF) *</label>
+                <input type="url" id="car-resume" required placeholder="https://linkdocurriculo.com/meucurriculo.pdf">
+                <small style="color: var(--text-muted); margin-top: 0.3rem; display: block;">Insira o link compartilhável de visualização do seu currículo em nuvem.</small>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top: 1rem; width: 100%;">Enviar Cadastro de Currículo <i class="fa-solid fa-file-arrow-up"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. VIEW CONFIGURAÇÃO ENCARTE (ADMIN) -->
+    <section id="view-config-ofertas" class="view-page">
+      <div class="container" style="max-width: 600px; margin: 0 auto; padding: 4rem 1rem;">
+        <div class="form-card" style="border: 1px solid var(--border-color); background-color: var(--bg-white); border-radius: var(--radius-md); padding: 2.5rem; box-shadow: var(--shadow-md);">
+          <h2 style="font-size: 1.8rem; color: var(--primary-color); margin-bottom: 0.5rem; text-align: center;"><i class="fa-solid fa-gear"></i> Painel do Encarte</h2>
+          <p style="color: var(--text-muted); text-align: center; margin-bottom: 2rem; font-size: 0.9rem;">Configure as páginas do encarte digital e o link do PDF.</p>
+          
+          <form id="frmConfigOfertas">
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label style="font-weight: 600; display: block; margin-bottom: 0.5rem; font-size: 0.9rem;">Link do PDF Comercial (opcional)</label>
+              <input type="text" id="cfg-pdf-url" placeholder="Ex: assets/encarte.pdf ou link do drive" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+              <small style="color: var(--text-muted); display: block; margin-top: 0.3rem; font-size: 0.75rem;">Se deixado em branco, o site compilará o PDF automaticamente a partir das imagens abaixo!</small>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label style="font-weight: 600; display: block; margin-bottom: 0.5rem; font-size: 0.9rem;">Adicionar Páginas do Encarte (Imagens) *</label>
+              <input type="file" id="cfg-flyer-images" multiple accept="image/*" style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-light);">
+              <small style="color: var(--text-muted); display: block; margin-top: 0.3rem; font-size: 0.75rem;">Selecione um ou mais arquivos de imagem do seu encarte (PNG/JPG).</small>
+            </div>
+
+            <div style="font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">Páginas Atuais:</div>
+            <div id="cfg-preview-container" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem;">
+              <!-- Previews das páginas -->
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem; border-radius: 50px; font-weight: 700; padding: 0.8rem 2rem;">Salvar Alterações <i class="fa-solid fa-cloud-arrow-up"></i></button>
+            <button type="button" class="btn btn-outline" id="btn-reset-config" style="width: 100%; border-radius: 50px; border-color: var(--primary-color); color: var(--primary-color); font-weight: 700; padding: 0.8rem 2rem;">Restaurar Padrão <i class="fa-solid fa-rotate-left"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+
+
+
+  <!-- ==========================================
+       RECIPE DETAIL POPUP MODAL
+       ========================================== -->
+  <div class="modal" id="recipe-modal">
+    <div class="modal-content" id="recipe-modal-content">
+      <!-- Populated dynamically via JS -->
+    </div>
+  </div>
+
+
+  <!-- ==========================================
+       ALERT TOAST NOTIFICATION
+       ========================================== -->
+  <div class="alert-toast success" id="alert-toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="alert-toast-message">Item adicionado com sucesso!</span>
+  </div>
+
+
+  <!-- ==========================================
+       MAIN FOOTER SECTION
+       ========================================== -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-logo">
+            <img src="assets/caique_logo.png" alt="Logo Caíque Supermercados" class="footer-logo-img">
+          </div>
+          <p>O lugar da família feliz no Distrito Federal. Há mais de 20 anos oferecendo as melhores ofertas, hortifrúti fresco e cortes de açougue insuperáveis.</p>
+          <form class="newsletter-form" id="frmNewsletter">
+            <div class="newsletter-input-group">
+              <input type="email" placeholder="Seu e-mail para ofertas" required>
+              <button type="submit" title="Cadastrar"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+          </form>
+          <div class="footer-social-links">
+            <a href="https://facebook.com/supercaique" target="_blank" class="footer-social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://twitter.com/supercaique" target="_blank" class="footer-social-btn"><i class="fa-brands fa-twitter"></i></a>
+            <a href="https://www.instagram.com/supermercadocaique/" target="_blank" class="footer-social-btn"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Institucional</h4>
+          <ul class="footer-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#institucional">Sobre Nós</a></li>
+            <li><a href="#contato">Nossas Lojas</a></li>
+            <li><a href="#trabalhe-conosco">Trabalhe Conosco</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Facilidades</h4>
+          <ul class="footer-links">
+            <li><a href="#ofertas">Ofertas do Dia</a></li>
+            <li><a href="#cartao-caique">Cartão Caíque</a></li>
+            <li><a href="#dicas-churrasco">Calculadora de Churrasco</a></li>
+            <li><a href="#receitas">Livro de Receitas</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col" style="background-color: rgba(37, 211, 102, 0.06); padding: 1.5rem; border-radius: var(--radius-sm); border: 1px solid rgba(37, 211, 102, 0.15);">
+          <h4 style="color: #25D366; font-size: 1.1rem; margin-bottom: 1.2rem; border-bottom: 2px solid #25D366; padding-bottom: 0.5rem;"><i class="fa-brands fa-whatsapp"></i> Receba no Whatsapp</h4>
+          <p style="font-size: 0.85rem; line-height: 1.6; margin-bottom: 1.2rem; color: #B0BEC5;">Envie mensagem para <strong style="color: #25D366;">(61) 99649-0349</strong> e receba nossos encartes no seu smartphone.</p>
+          <a href="https://wa.me/5561996490349?text=Quero%20receber%20as%20ofertas%20do%20Supermercado%20Ca%C3%ADque" target="_blank" class="btn" style="background-color: #25D366; color: var(--text-light); width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-weight: 700; border-radius: 50px; padding: 0.6rem 1rem; font-size: 0.85rem; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.2);">
+            <i class="fa-brands fa-whatsapp" style="font-size: 1.1rem;"></i> Enviar no WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Caíque Supermercados © 2000 - 2026. Todos os direitos reservados. CNPJ: 01.652.694/0002-95
+          <a href="#config-ofertas" style="opacity: 0.2; margin-left: 10px; color: inherit;" title="Configurar Encarte"><i class="fa-solid fa-gear"></i></a>
+        </p>
+        <p style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-muted);">Samambaia • Riacho Fundo I • Setor O (Ceilândia) • Sobradinho | Distrito Federal</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core JavaScript Lógica -->
+  <script src="app.js"></script>
+</body>
+</html>
