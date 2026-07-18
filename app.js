@@ -654,26 +654,55 @@ const initMobileMenu = () => {
 
   if (toggleBtn && mainNav) {
     toggleBtn.addEventListener('click', () => {
-      mainNav.classList.toggle('active');
-      if (mainNav.classList.contains('active')) {
-        toggleBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
-      } else {
-        toggleBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-      }
+      const isActive = mainNav.classList.toggle('active');
+      toggleBtn.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+      toggleBtn.innerHTML = isActive
+        ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
+        : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
     });
   }
 
-  // Ajuste de dropdowns no mobile
+  // Suporte a teclado (Tab, Enter, Esc) nos dropdowns — Acessibilidade
   dropdownToggles.forEach(toggle => {
     const link = toggle.querySelector('.nav-link');
-    if (link) {
-      link.addEventListener('click', (e) => {
-        if (window.innerWidth <= 768) {
-          e.preventDefault();
-          toggle.classList.toggle('active-dropdown');
-        }
-      });
-    }
+    const dropdown = toggle.querySelector('.nav-dropdown');
+    if (!link || !dropdown) return;
+
+    // Mobile: toggle via clique
+    link.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768) {
+        e.preventDefault();
+        toggle.classList.toggle('active-dropdown');
+      }
+    });
+
+    // Desktop: abre dropdown ao receber foco via teclado
+    link.addEventListener('focus', () => {
+      if (window.innerWidth > 768) {
+        dropdown.style.opacity = '1';
+        dropdown.style.visibility = 'visible';
+        dropdown.style.transform = 'translateY(0)';
+      }
+    });
+
+    // Fecha dropdown quando foco sai do grupo
+    toggle.addEventListener('focusout', (e) => {
+      if (!toggle.contains(e.relatedTarget)) {
+        dropdown.style.opacity = '';
+        dropdown.style.visibility = '';
+        dropdown.style.transform = '';
+      }
+    });
+
+    // Esc fecha o dropdown
+    toggle.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        dropdown.style.opacity = '';
+        dropdown.style.visibility = '';
+        dropdown.style.transform = '';
+        link.focus();
+      }
+    });
   });
 };
 
@@ -724,20 +753,34 @@ const downloadFlyerPDF = async () => {
     return;
   }
 
-  if (!window.jspdf) {
-    showToast('<i class="fa-solid fa-circle-exclamation"></i> jsPDF não carregado. Verifique sua conexão.');
-    return;
-  }
-
-  const { jsPDF } = window.jspdf;
   const btn = document.getElementById('btn-download-pdf');
   if (!btn) return;
   const originalText = btn.innerHTML;
-  
-  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Gerando PDF...';
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Carregando...';
   btn.disabled = true;
 
+  // Lazy load jsPDF apenas quando necessario
+  if (!window.jspdf) {
+    await new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  }
+
+  if (!window.jspdf) {
+    showToast('<i class="fa-solid fa-circle-exclamation"></i> jsPDF não carregado. Verifique sua conexão.');
+    btn.innerHTML = originalText;
+    btn.disabled = false;
+    return;
+  }
+
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Gerando PDF...';
+
   try {
+    const { jsPDF } = window.jspdf;
     const doc = new jsPDF('p', 'mm', 'a4');
     const pageWidth = doc.internal.pageSize.getWidth();
     const pageHeight = doc.internal.pageSize.getHeight();

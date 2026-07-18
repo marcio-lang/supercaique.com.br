@@ -1,0 +1,12 @@
+﻿# Robots.txt - Caique Supermercados
+# https://marcio-lang.github.io/supercaique.com.br/
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://marcio-lang.github.io/supercaique.com.br/sitemap.xml
+
+# Bloquear acesso a assets internos do sistema
+Disallow: /.git/
+Disallow: /.agents/

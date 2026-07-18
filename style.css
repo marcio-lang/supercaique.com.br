@@ -65,7 +65,13 @@ img {
 input, select, textarea, button {
   font-family: inherit;
   font-size: inherit;
-  outline: none;
+}
+
+/* Focus acessível: substitui outline:none por estilo visível */
+:focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 button {
@@ -625,194 +631,6 @@ section {
 .feather-item p {
   font-size: 0.85rem;
   color: var(--text-muted);
-}
-
-/* ==========================================
-   3. VIEW OFERTAS (FLYER)
-   ========================================== */
-.offers-control {
-  background-color: var(--bg-white);
-  padding: 1.5rem;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.5rem;
-  margin-bottom: 3rem;
-}
-
-.offers-categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.btn-category {
-  padding: 0.5rem 1.2rem;
-  background-color: var(--bg-light);
-  border-radius: 50px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--text-dark);
-}
-
-.btn-category:hover, .btn-category.active {
-  background-color: var(--primary-color);
-  color: var(--text-light);
-}
-
-.offers-search {
-  display: flex;
-  align-items: center;
-  background: var(--bg-light);
-  border: 1px solid var(--border-color);
-  border-radius: 50px;
-  padding: 0.4rem 1.2rem;
-  width: 300px;
-}
-
-.offers-search input {
-  border: none;
-  background: transparent;
-  width: 100%;
-  padding-left: 0.5rem;
-}
-
-.offers-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 2rem;
-}
-
-/* Offer Card */
-.offer-card {
-  background: var(--bg-white);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  transition: var(--transition);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.offer-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-md);
-}
-
-.offer-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  background: var(--secondary-color);
-  color: var(--text-dark);
-  font-weight: 800;
-  font-size: 0.75rem;
-  padding: 0.2rem 0.6rem;
-  border-radius: 50px;
-  z-index: 5;
-  text-transform: uppercase;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
-}
-
-.offer-img-container {
-  height: 180px;
-  background-color: #F8F9FA;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-  overflow: hidden;
-  position: relative;
-}
-
-.offer-img {
-  max-height: 100%;
-  max-width: 100%;
-  object-fit: contain;
-  transition: var(--transition);
-}
-
-.offer-card:hover .offer-img {
-  transform: scale(1.08);
-}
-
-.offer-info {
-  padding: 1.2rem;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-}
-
-.offer-category {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  color: var(--primary-color);
-  font-weight: 700;
-  margin-bottom: 0.4rem;
-}
-
-.offer-name {
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  color: var(--text-dark);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  height: 2.4rem;
-  line-height: 1.2;
-}
-
-.offer-pricing {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  margin-top: auto;
-  margin-bottom: 1rem;
-}
-
-.price-promo {
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: var(--primary-color);
-  font-family: var(--font-title);
-}
-
-.price-unit {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-.price-original {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  text-decoration: line-through;
-}
-
-.btn-add-list {
-  background: var(--bg-light);
-  color: var(--primary-color);
-  font-weight: 700;
-  padding: 0.6rem;
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  width: 100%;
-  border: 1px solid rgba(198, 40, 40, 0.15);
-}
-
-.btn-add-list:hover {
-  background: var(--primary-color);
-  color: var(--text-light);
 }
 
 /* ==========================================
@@ -2096,6 +1914,9 @@ section {
   .nav-item.active-dropdown .nav-dropdown {
     display: block;
   }
+  .hero {
+    padding: 5rem 0;
+  }
   .hero-title {
     font-size: 2.5rem;
   }
@@ -2221,3 +2042,16 @@ section {
 }
 
 
+/* ==========================================
+   PREFER REDUCED MOTION (Acessibilidade)
+   ========================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
